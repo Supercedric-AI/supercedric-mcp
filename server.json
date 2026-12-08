@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Supercedric-AI/supercedric",
+  "title": "Supercedric",
+  "description": "Cedric demos your product live by voice. Read sessions and usage, and ask for changes.",
+  "version": "0.1.0",
+  "websiteUrl": "https://supercedric.com",
+  "repository": {
+    "url": "https://github.com/Supercedric-AI/supercedric-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/Supercedric-AI/supercedric-mcp/main/assets/supercedric-logo.png",
+      "mimeType": "image/png",
+      "sizes": ["256x256"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://supercedric.com/mcp/dashboard"
+    }
+  ]
+}

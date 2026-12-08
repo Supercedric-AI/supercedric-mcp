@@ -1,0 +1,11 @@
+{
+  "name": "supercedric",
+  "version": "0.1.0",
+  "description": "Cedric demos your product live by voice. Read sessions and usage, and ask for changes.",
+  "mcpServers": {
+    "supercedric": {
+      "httpUrl": "https://supercedric.com/mcp/dashboard"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

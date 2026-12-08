@@ -1,0 +1,12 @@
+{
+  "name": "supercedric-mcp-examples",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mcp": "node mcp-client.mjs",
+    "sessions": "node sessions.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0"
+  }
+}

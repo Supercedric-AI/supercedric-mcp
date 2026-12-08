@@ -1,0 +1,1412 @@
+{
+  "dashboard": [
+    {
+      "name": "whoami",
+      "description": "Who is signed in, and the organisations they can open.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_demos",
+      "description": "An organisation's library of demos: each one's name, its link, whether visitors can start it now, its kind (live: the real product; mapped: recorded screens), how many screens it has, and how many sessions it had in the last 30 days and when the last one was.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organisation": {
+            "type": "string",
+            "description": "The organisation's slug or exact name. Leave out when the person is in one only."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_demo_usage",
+      "description": "How a demo is used over a period (the last 30 days unless you say): sessions started and completed, minutes with Cedric, the average and the median session, how many lasted a minute or more and how many ended in under 20 seconds, how they spread over lengths, how many there were each day (UTC), how many sessions reached each screen of the demo (where visitors went, and how many got to the last one), and its sessions, newest first.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organisation": {
+            "type": "string",
+            "description": "The organisation's slug or exact name. Leave out when the person is in one only."
+          },
+          "demo": {
+            "type": "string",
+            "description": "The demo's id or exact name. Leave out when the organisation has one only."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "description": "How many days back. Default 30."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_sessions",
+      "description": "Sessions, newest first, across the organisation's demos or one of them: when, how long, how many screens the visitor reached, and a one-line summary. Open one with get_session.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organisation": {
+            "type": "string",
+            "description": "The organisation's slug or exact name. Leave out when the person is in one only."
+          },
+          "demo": {
+            "type": "string",
+            "description": "The demo's id or exact name. Leave out for all of the organisation's demos."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200,
+            "description": "Default 50."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_session",
+      "description": "One session in full: the conversation between the visitor and Cedric word for word, its summary, and the screens shown, in the order the visitor went through them.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organisation": {
+            "type": "string",
+            "description": "The organisation's slug or exact name. Leave out when the person is in one only."
+          },
+          "session": {
+            "type": "string",
+            "description": "The session id, from list_sessions or get_demo_usage."
+          }
+        },
+        "required": [
+          "session"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "request_change",
+      "description": "Ask the Cedric team for a change to a demo, in the person's own words: new pricing, a screen to add, something Cedric said wrong. It is sent to the team by email, from the person, and they answer by email.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organisation": {
+            "type": "string",
+            "description": "The organisation's slug or exact name. Leave out when the person is in one only."
+          },
+          "text": {
+            "type": "string",
+            "description": "What should change, as the person would write it."
+          },
+          "demo": {
+            "type": "string",
+            "description": "The demo it is about, by id or exact name. Optional."
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "request_demo",
+      "description": "Ask the Cedric team for a demo of a product: its website, what Cedric should show, and whether the person would like a call about it first. Anyone signed in may ask, in an organisation or in none yet.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "website": {
+            "type": "string",
+            "description": "The product's website or address, e.g. 'yourproduct.com'."
+          },
+          "text": {
+            "type": "string",
+            "description": "What Cedric should show, and anything the team should know (where to sign in, who the visitors are)."
+          },
+          "call": {
+            "type": "boolean",
+            "description": "True when the person would like a call about it first."
+          },
+          "organisation": {
+            "type": "string",
+            "description": "The organisation it is for, by slug or exact name. Leave out for the person's only one, or when they are in none."
+          }
+        },
+        "required": [
+          "website"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_people",
+      "description": "The people in an organisation, by email address: who has signed in, and who was invited and has not yet.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organisation": {
+            "type": "string",
+            "description": "The organisation's slug or exact name. Leave out when the person is in one only."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "add_person",
+      "description": "Add a colleague to an organisation by email address. They are told by email and sign in with that address; they then see what the person sees.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "organisation": {
+            "type": "string",
+            "description": "The organisation's slug or exact name. Leave out when the person is in one only."
+          },
+          "email": {
+            "type": "string",
+            "description": "The colleague's email address."
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "key": [
+    {
+      "name": "whoami",
+      "description": "Which account this key belongs to, how it is billed, and the limits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_demos",
+      "description": "The account's demos, with their links and status.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "include_archived": {
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_demo",
+      "description": "One demo in full: its screens, settings, link, preview link and embed snippet.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "demo": {
+            "type": "string",
+            "description": "The demo's id, or its exact name."
+          },
+          "include_knowledge": {
+            "type": "boolean",
+            "description": "Also return the knowledge text."
+          }
+        },
+        "required": [
+          "demo"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "create_demo",
+      "description": "Create a demo and get its link. Visitors can start calls on it straight away.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Your own label for the demo."
+          },
+          "product": {
+            "type": "string",
+            "description": "What is being presented, the way Cedric should say it, e.g. 'Lumen, an invoicing app for freelancers'."
+          },
+          "audience": {
+            "type": "string",
+            "description": "Who the visitors are and what they care about."
+          },
+          "goal": {
+            "type": "string",
+            "description": "What a good call achieves, e.g. 'they understand the three plans and book a call'."
+          },
+          "opening": {
+            "type": "string",
+            "description": "What Cedric says first: who he is, what he will show, and that they can ask anything as he goes. Write no question into it: once it is said he starts the walkthrough by himself, and an opening that asks makes the visitor answer before anything is shown. Leave out for a sensible default."
+          },
+          "headline": {
+            "type": "string",
+            "description": "What the start card says above its button, up to 80 characters, e.g. 'Let Cedric show you around Lumen'. Leave out to show the product."
+          },
+          "presenter": {
+            "type": "string",
+            "description": "The presenter's name as the visitor hears and reads it. Leave out for Cedric; set it only when the person asks for another name. The voice stays the same. An opening that says a name must say this one."
+          },
+          "slug": {
+            "type": "string",
+            "description": "A readable name for the link, e.g. 'lumen' for /d/lumen. Leave out unless the person asks for one: a named link can be guessed, the token link cannot. 3 to 40 lowercase letters, digits and hyphens; one name per demo across the service. The token link keeps working; an empty slug takes the name away."
+          },
+          "links": {
+            "type": "array",
+            "description": "Pages Cedric may hand over in writing when a visitor asks where something is (up to 30): pricing, sign up, sign in, a forgotten password, the help centre, the apps. He shows one as a card to click and never reads an address out. On update, this replaces the whole list.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "description": "How he names it, e.g. 'Pricing'."
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The https address."
+                }
+              },
+              "required": [
+                "label",
+                "url"
+              ]
+            }
+          },
+          "knowledge": {
+            "type": "string",
+            "description": "Everything Cedric may answer from, as plain text (up to 60000 characters)."
+          },
+          "knowledge_urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Public https pages to read into the knowledge (up to 8)."
+          },
+          "screens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Short handle, e.g. 'Dashboard'. Defaults to the title."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The headline on the screen."
+                },
+                "lines": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Up to 8 short lines under the title."
+                },
+                "image_url": {
+                  "type": "string",
+                  "description": "An https image shown on the screen, usually a screenshot."
+                },
+                "notes": {
+                  "type": "string",
+                  "description": "What Cedric should get across while this screen is up. Never shown to the visitor."
+                },
+                "text": {
+                  "type": "string",
+                  "description": "What the screen says, word for word (up to 3000 characters). Cedric is given it when the screen comes up, so he quotes names and numbers exactly."
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "frame"
+                  ],
+                  "description": "Set to 'frame' for a captured product screen: the picture fills the stage and the title and lines are for Cedric only."
+                },
+                "address": {
+                  "type": "string",
+                  "description": "Shown in the address bar above a frame, e.g. 'app.lumen.com/invoices'."
+                },
+                "aspect": {
+                  "type": "number",
+                  "description": "Width over height of the picture, e.g. 1.6."
+                },
+                "over": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "description": "For a menu, a dialog or a side panel: the part of the picture that is its own, as [x, y, width, height] fractions. Reached by an action from another product screen, only that part is drawn over the screen already up, so one captured menu opens on every page that shows it."
+                },
+                "then": {
+                  "type": "string",
+                  "description": "The name of the screen that follows by itself. In a call, once Cedric has stopped speaking there (and a slide has played), the stage moves on and he carries on, with no question in between. On a product screen it must be where one of its actions leads: the cursor carries that action out. Use it on the first screen, so the demo is under way as soon as the opening is said."
+                },
+                "step": {
+                  "type": "string",
+                  "description": "The part of the walkthrough this screen belongs to, in a few words ('Bring in contacts'). Screens that share it are one part. A demo whose layout is 'compact' shows the visitor the parts and which they have seen."
+                },
+                "shows": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "On a slide only: the names of the product screens its lines are about, one for each line in order. Each line's card then carries that screen's picture, so the slide shows the steps instead of naming them."
+                },
+                "marks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "On a slide only: what stands on each line's card in place of its number, one for each line in order, e.g. ['Day 1', 'Day 3', 'Day 7']. The cards are then joined by a line that fills as the slide plays: a timeline."
+                },
+                "passes": {
+                  "type": "string",
+                  "description": "The name of one of this screen's actions. Set it on a screen that is only a way through (a menu on the way to a dialog, an empty form about to be filled in): an action that lands here carries straight on with that action, in one gesture, and Cedric speaks on the screen it ends on."
+                },
+                "elements": {
+                  "type": "array",
+                  "description": "Things on the picture Cedric can point at (up to 40).",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Short id unique on this screen, e.g. 'e1'. Steps refer to it."
+                      },
+                      "label": {
+                        "type": "string",
+                        "description": "What Cedric calls it, e.g. 'New invoice button'."
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "button",
+                          "link",
+                          "field",
+                          "tab",
+                          "menu",
+                          "toggle",
+                          "text",
+                          "region"
+                        ]
+                      },
+                      "box": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 4,
+                        "maxItems": 4,
+                        "description": "x, y, width, height as fractions of the picture, 0 to 1."
+                      },
+                      "type": {
+                        "type": "object",
+                        "description": "For a field: how typed text looks (color, bg, size as a fraction of the picture's height, weight, pad as a fraction of its width, family sans | serif | mono)."
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "box"
+                    ]
+                  }
+                },
+                "actions": {
+                  "type": "array",
+                  "description": "Actions that lead from this screen to another (up to 24).",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "What Cedric asks for, e.g. 'Create an invoice'."
+                      },
+                      "steps": {
+                        "type": "array",
+                        "description": "What the cursor does, in order. End with the click that changes the screen.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "do": {
+                              "type": "string",
+                              "enum": [
+                                "click",
+                                "type",
+                                "hover"
+                              ]
+                            },
+                            "on": {
+                              "type": "string",
+                              "description": "An element id on this screen."
+                            },
+                            "text": {
+                              "type": "string",
+                              "description": "For type: what is typed."
+                            }
+                          },
+                          "required": [
+                            "do",
+                            "on"
+                          ]
+                        }
+                      },
+                      "to": {
+                        "type": "string",
+                        "description": "The name of the screen this leads to."
+                      },
+                      "how": {
+                        "type": "string",
+                        "enum": [
+                          "scroll-down",
+                          "scroll-up",
+                          "close"
+                        ],
+                        "description": "scroll-down or scroll-up when the next screen is the same page scrolled. close, on a screen with 'over': the action closes it and goes back to the page it was opened over ('to' is used when it was not opened over one)."
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "to"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "title"
+              ]
+            },
+            "description": "The screens, in order (up to 60). On update, this replaces the whole list."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "fr",
+              "es",
+              "de",
+              "it",
+              "pt",
+              "nl",
+              "sv",
+              "da",
+              "no",
+              "fi",
+              "pl",
+              "cs",
+              "sk",
+              "hu",
+              "ro",
+              "bg",
+              "hr",
+              "el",
+              "tr",
+              "ru",
+              "uk",
+              "ar",
+              "hi",
+              "ta",
+              "id",
+              "ms",
+              "fil",
+              "vi",
+              "ja",
+              "ko",
+              "zh"
+            ],
+            "description": "The language Cedric starts in. Default en."
+          },
+          "max_minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Longest a call may run. Default 8."
+          },
+          "max_sessions_per_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Cost bound: calls per day on this demo. Default 50."
+          },
+          "ask_email": {
+            "type": "boolean",
+            "description": "Ask the visitor for an email before the call starts."
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "",
+              "dark"
+            ],
+            "description": "The colours of the demo's own page. Leave out for ink on paper. 'dark' turns the two round: a dark page, light words, the same orange. Set it only when the person asks for it."
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "",
+              "compact",
+              "glass"
+            ],
+            "description": "How the demo's own page is laid out. Leave out for the page as it has been. 'compact' holds the controls in Cedric's panel, with a status by his name and the parts of the walkthrough the visitor has seen (each screen's 'step'). 'glass' is the compact page in a glass look: his lines as captions, the controls under the product and his panel, and a microphone that fills as he and the visitor speak."
+          },
+          "sandbox": {
+            "type": "object",
+            "description": "Set it only for a demo of the live product: Cedric then works in the real product, in a browser of the call's own, and the demo needs no screens. Leave out for a demo of recorded screens; null goes back to recorded screens.",
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "The https address where the product opens, in a sample account made for demos."
+              },
+              "enter": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names to click first when they show, to get in (the 'Log in' of a public sample account)."
+              },
+              "places": {
+                "type": "array",
+                "description": "The places Cedric can open by name.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "An address inside the product: whole, or from its root ('#Contact', '/deals')."
+                    },
+                    "row": {
+                      "type": "string",
+                      "description": "Words of the row it is opened from, when several rows have the same button."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "url"
+                  ]
+                }
+              },
+              "never": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names never pressed, by Cedric or the visitor, on top of deleting and logging out."
+              },
+              "confirm": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names pressed only once the visitor has said yes after the last change, e.g. 'Save'."
+              },
+              "ask": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names Cedric presses only once the visitor has answered after he asked, for what acts at once, e.g. 'Approve'."
+              },
+              "allow": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "delete",
+                    "remove"
+                  ]
+                },
+                "description": "Lets deleting or removing be pressed. Set it only when the person asks: every visitor of the demo can then do it."
+              },
+              "mail": {
+                "type": "string",
+                "description": "For a sample account that sends real emails: the domain of the made-up addresses Cedric types, e.g. a test inbox service's. Anything the page sends with an address this call did not make up is stopped."
+              },
+              "neverType": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Fields nobody types in, e.g. 'Card number', 'Password'."
+              },
+              "hide": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Parts of the page never shown, as CSS selectors (a cookie bar, a chat bubble)."
+              },
+              "greeting": {
+                "type": "string",
+                "description": "What Cedric says first when the product is already open as the call starts (a demo with preload): who he is, two or three things he can do here, and one question. Leave out for a line made from the product's name. The demo's 'opening' stays what he says while the product is still opening."
+              },
+              "starters": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Up to four replies of a few words the visitor can tap under Cedric's first line, in the demo's language ('Add a contact', 'Create a deal'). Leave out to have them written from the demo and kept; they are shown in the language of the call."
+              },
+              "preload": {
+                "type": "boolean",
+                "description": "true opens the product as soon as the demo's page is looked at, so it is ready when Start is pressed; it is kept five minutes for a visitor who has not started. Leave out to open it when the call starts. Set it only when the person asks: every look at the page then opens the product."
+              },
+              "menus": {
+                "type": "boolean",
+                "description": "Lists and menus: what is open over the page is read, and Cedric can choose an option in one move. Leave out to keep the live product as it was."
+              },
+              "picture": {
+                "type": "string",
+                "description": "The demo's picture on the customer's dashboard, as image_add gives it. Leave out: the first call that gets into the product keeps one of it by itself."
+              }
+            },
+            "required": [
+              "url"
+            ]
+          },
+          "cta_label": {
+            "type": "string",
+            "description": "Button shown when the call ends, e.g. 'Book a call'."
+          },
+          "cta_url": {
+            "type": "string",
+            "description": "Where that button goes (https)."
+          }
+        },
+        "required": [
+          "name",
+          "product"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "update_demo",
+      "description": "Change a demo. Only the fields you pass change; screens and knowledge replace what was there. status pauses, resumes or archives it.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "demo": {
+            "type": "string",
+            "description": "The demo's id, or its exact name."
+          },
+          "name": {
+            "type": "string",
+            "description": "Your own label for the demo."
+          },
+          "product": {
+            "type": "string",
+            "description": "What is being presented, the way Cedric should say it, e.g. 'Lumen, an invoicing app for freelancers'."
+          },
+          "audience": {
+            "type": "string",
+            "description": "Who the visitors are and what they care about."
+          },
+          "goal": {
+            "type": "string",
+            "description": "What a good call achieves, e.g. 'they understand the three plans and book a call'."
+          },
+          "opening": {
+            "type": "string",
+            "description": "What Cedric says first: who he is, what he will show, and that they can ask anything as he goes. Write no question into it: once it is said he starts the walkthrough by himself, and an opening that asks makes the visitor answer before anything is shown. Leave out for a sensible default."
+          },
+          "headline": {
+            "type": "string",
+            "description": "What the start card says above its button, up to 80 characters, e.g. 'Let Cedric show you around Lumen'. Leave out to show the product."
+          },
+          "presenter": {
+            "type": "string",
+            "description": "The presenter's name as the visitor hears and reads it. Leave out for Cedric; set it only when the person asks for another name. The voice stays the same. An opening that says a name must say this one."
+          },
+          "slug": {
+            "type": "string",
+            "description": "A readable name for the link, e.g. 'lumen' for /d/lumen. Leave out unless the person asks for one: a named link can be guessed, the token link cannot. 3 to 40 lowercase letters, digits and hyphens; one name per demo across the service. The token link keeps working; an empty slug takes the name away."
+          },
+          "links": {
+            "type": "array",
+            "description": "Pages Cedric may hand over in writing when a visitor asks where something is (up to 30): pricing, sign up, sign in, a forgotten password, the help centre, the apps. He shows one as a card to click and never reads an address out. On update, this replaces the whole list.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "description": "How he names it, e.g. 'Pricing'."
+                },
+                "url": {
+                  "type": "string",
+                  "description": "The https address."
+                }
+              },
+              "required": [
+                "label",
+                "url"
+              ]
+            }
+          },
+          "knowledge": {
+            "type": "string",
+            "description": "Everything Cedric may answer from, as plain text (up to 60000 characters)."
+          },
+          "screens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "Short handle, e.g. 'Dashboard'. Defaults to the title."
+                },
+                "title": {
+                  "type": "string",
+                  "description": "The headline on the screen."
+                },
+                "lines": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Up to 8 short lines under the title."
+                },
+                "image_url": {
+                  "type": "string",
+                  "description": "An https image shown on the screen, usually a screenshot."
+                },
+                "notes": {
+                  "type": "string",
+                  "description": "What Cedric should get across while this screen is up. Never shown to the visitor."
+                },
+                "text": {
+                  "type": "string",
+                  "description": "What the screen says, word for word (up to 3000 characters). Cedric is given it when the screen comes up, so he quotes names and numbers exactly."
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "frame"
+                  ],
+                  "description": "Set to 'frame' for a captured product screen: the picture fills the stage and the title and lines are for Cedric only."
+                },
+                "address": {
+                  "type": "string",
+                  "description": "Shown in the address bar above a frame, e.g. 'app.lumen.com/invoices'."
+                },
+                "aspect": {
+                  "type": "number",
+                  "description": "Width over height of the picture, e.g. 1.6."
+                },
+                "over": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "description": "For a menu, a dialog or a side panel: the part of the picture that is its own, as [x, y, width, height] fractions. Reached by an action from another product screen, only that part is drawn over the screen already up, so one captured menu opens on every page that shows it."
+                },
+                "then": {
+                  "type": "string",
+                  "description": "The name of the screen that follows by itself. In a call, once Cedric has stopped speaking there (and a slide has played), the stage moves on and he carries on, with no question in between. On a product screen it must be where one of its actions leads: the cursor carries that action out. Use it on the first screen, so the demo is under way as soon as the opening is said."
+                },
+                "step": {
+                  "type": "string",
+                  "description": "The part of the walkthrough this screen belongs to, in a few words ('Bring in contacts'). Screens that share it are one part. A demo whose layout is 'compact' shows the visitor the parts and which they have seen."
+                },
+                "shows": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "On a slide only: the names of the product screens its lines are about, one for each line in order. Each line's card then carries that screen's picture, so the slide shows the steps instead of naming them."
+                },
+                "marks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "On a slide only: what stands on each line's card in place of its number, one for each line in order, e.g. ['Day 1', 'Day 3', 'Day 7']. The cards are then joined by a line that fills as the slide plays: a timeline."
+                },
+                "passes": {
+                  "type": "string",
+                  "description": "The name of one of this screen's actions. Set it on a screen that is only a way through (a menu on the way to a dialog, an empty form about to be filled in): an action that lands here carries straight on with that action, in one gesture, and Cedric speaks on the screen it ends on."
+                },
+                "elements": {
+                  "type": "array",
+                  "description": "Things on the picture Cedric can point at (up to 40).",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Short id unique on this screen, e.g. 'e1'. Steps refer to it."
+                      },
+                      "label": {
+                        "type": "string",
+                        "description": "What Cedric calls it, e.g. 'New invoice button'."
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "button",
+                          "link",
+                          "field",
+                          "tab",
+                          "menu",
+                          "toggle",
+                          "text",
+                          "region"
+                        ]
+                      },
+                      "box": {
+                        "type": "array",
+                        "items": {
+                          "type": "number"
+                        },
+                        "minItems": 4,
+                        "maxItems": 4,
+                        "description": "x, y, width, height as fractions of the picture, 0 to 1."
+                      },
+                      "type": {
+                        "type": "object",
+                        "description": "For a field: how typed text looks (color, bg, size as a fraction of the picture's height, weight, pad as a fraction of its width, family sans | serif | mono)."
+                      }
+                    },
+                    "required": [
+                      "label",
+                      "box"
+                    ]
+                  }
+                },
+                "actions": {
+                  "type": "array",
+                  "description": "Actions that lead from this screen to another (up to 24).",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "What Cedric asks for, e.g. 'Create an invoice'."
+                      },
+                      "steps": {
+                        "type": "array",
+                        "description": "What the cursor does, in order. End with the click that changes the screen.",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "do": {
+                              "type": "string",
+                              "enum": [
+                                "click",
+                                "type",
+                                "hover"
+                              ]
+                            },
+                            "on": {
+                              "type": "string",
+                              "description": "An element id on this screen."
+                            },
+                            "text": {
+                              "type": "string",
+                              "description": "For type: what is typed."
+                            }
+                          },
+                          "required": [
+                            "do",
+                            "on"
+                          ]
+                        }
+                      },
+                      "to": {
+                        "type": "string",
+                        "description": "The name of the screen this leads to."
+                      },
+                      "how": {
+                        "type": "string",
+                        "enum": [
+                          "scroll-down",
+                          "scroll-up",
+                          "close"
+                        ],
+                        "description": "scroll-down or scroll-up when the next screen is the same page scrolled. close, on a screen with 'over': the action closes it and goes back to the page it was opened over ('to' is used when it was not opened over one)."
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "to"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "title"
+              ]
+            },
+            "description": "The screens, in order (up to 60). On update, this replaces the whole list."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "fr",
+              "es",
+              "de",
+              "it",
+              "pt",
+              "nl",
+              "sv",
+              "da",
+              "no",
+              "fi",
+              "pl",
+              "cs",
+              "sk",
+              "hu",
+              "ro",
+              "bg",
+              "hr",
+              "el",
+              "tr",
+              "ru",
+              "uk",
+              "ar",
+              "hi",
+              "ta",
+              "id",
+              "ms",
+              "fil",
+              "vi",
+              "ja",
+              "ko",
+              "zh"
+            ],
+            "description": "The language Cedric starts in. Default en."
+          },
+          "max_minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Longest a call may run. Default 8."
+          },
+          "max_sessions_per_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "Cost bound: calls per day on this demo. Default 50."
+          },
+          "ask_email": {
+            "type": "boolean",
+            "description": "Ask the visitor for an email before the call starts."
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "",
+              "dark"
+            ],
+            "description": "The colours of the demo's own page. Leave out for ink on paper. 'dark' turns the two round: a dark page, light words, the same orange. Set it only when the person asks for it."
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "",
+              "compact",
+              "glass"
+            ],
+            "description": "How the demo's own page is laid out. Leave out for the page as it has been. 'compact' holds the controls in Cedric's panel, with a status by his name and the parts of the walkthrough the visitor has seen (each screen's 'step'). 'glass' is the compact page in a glass look: his lines as captions, the controls under the product and his panel, and a microphone that fills as he and the visitor speak."
+          },
+          "sandbox": {
+            "type": "object",
+            "description": "Set it only for a demo of the live product: Cedric then works in the real product, in a browser of the call's own, and the demo needs no screens. Leave out for a demo of recorded screens; null goes back to recorded screens.",
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "The https address where the product opens, in a sample account made for demos."
+              },
+              "enter": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names to click first when they show, to get in (the 'Log in' of a public sample account)."
+              },
+              "places": {
+                "type": "array",
+                "description": "The places Cedric can open by name.",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string",
+                      "description": "An address inside the product: whole, or from its root ('#Contact', '/deals')."
+                    },
+                    "row": {
+                      "type": "string",
+                      "description": "Words of the row it is opened from, when several rows have the same button."
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "url"
+                  ]
+                }
+              },
+              "never": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names never pressed, by Cedric or the visitor, on top of deleting and logging out."
+              },
+              "confirm": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names pressed only once the visitor has said yes after the last change, e.g. 'Save'."
+              },
+              "ask": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Names Cedric presses only once the visitor has answered after he asked, for what acts at once, e.g. 'Approve'."
+              },
+              "allow": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "delete",
+                    "remove"
+                  ]
+                },
+                "description": "Lets deleting or removing be pressed. Set it only when the person asks: every visitor of the demo can then do it."
+              },
+              "mail": {
+                "type": "string",
+                "description": "For a sample account that sends real emails: the domain of the made-up addresses Cedric types, e.g. a test inbox service's. Anything the page sends with an address this call did not make up is stopped."
+              },
+              "neverType": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Fields nobody types in, e.g. 'Card number', 'Password'."
+              },
+              "hide": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Parts of the page never shown, as CSS selectors (a cookie bar, a chat bubble)."
+              },
+              "greeting": {
+                "type": "string",
+                "description": "What Cedric says first when the product is already open as the call starts (a demo with preload): who he is, two or three things he can do here, and one question. Leave out for a line made from the product's name. The demo's 'opening' stays what he says while the product is still opening."
+              },
+              "starters": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Up to four replies of a few words the visitor can tap under Cedric's first line, in the demo's language ('Add a contact', 'Create a deal'). Leave out to have them written from the demo and kept; they are shown in the language of the call."
+              },
+              "preload": {
+                "type": "boolean",
+                "description": "true opens the product as soon as the demo's page is looked at, so it is ready when Start is pressed; it is kept five minutes for a visitor who has not started. Leave out to open it when the call starts. Set it only when the person asks: every look at the page then opens the product."
+              },
+              "menus": {
+                "type": "boolean",
+                "description": "Lists and menus: what is open over the page is read, and Cedric can choose an option in one move. Leave out to keep the live product as it was."
+              },
+              "picture": {
+                "type": "string",
+                "description": "The demo's picture on the customer's dashboard, as image_add gives it. Leave out: the first call that gets into the product keeps one of it by itself."
+              }
+            },
+            "required": [
+              "url"
+            ]
+          },
+          "cta_label": {
+            "type": "string",
+            "description": "Button shown when the call ends, e.g. 'Book a call'."
+          },
+          "cta_url": {
+            "type": "string",
+            "description": "Where that button goes (https)."
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "paused",
+              "archived"
+            ]
+          }
+        },
+        "required": [
+          "demo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "get_live_map",
+      "description": "The map of a live-product demo: how many page states and named steps it has and when its product was walked through. full returns the map itself and the outline Cedric is given.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "demo": {
+            "type": "string",
+            "description": "The demo's id, or its exact name."
+          },
+          "full": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "demo"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "add_knowledge",
+      "description": "Add to what Cedric knows on a demo: pasted text, public https pages, or both. Appends unless replace is true.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "demo": {
+            "type": "string",
+            "description": "The demo's id, or its exact name."
+          },
+          "text": {
+            "type": "string"
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "replace": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "demo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "add_image",
+      "description": "Store a picture for a screen (WebP, PNG or JPEG, up to 1500000 bytes) and get its address, to use as a screen's image_url.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "data_base64": {
+            "type": "string",
+            "description": "The file's bytes as base64."
+          }
+        },
+        "required": [
+          "data_base64"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_sessions",
+      "description": "Recent calls, newest first: when, how long, how many screens the visitor reached, the kind of browser, the country it was made from, and a one-line summary. since and before bound the start time; to page back through a busy day, pass the oldest start you have as before.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "demo": {
+            "type": "string",
+            "description": "The demo's id, or its exact name."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "since": {
+            "type": "string",
+            "description": "Only calls that started at or after this date and time, e.g. 2026-12-03T00:00:00Z."
+          },
+          "before": {
+            "type": "string",
+            "description": "Only calls that started before this date and time."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_session",
+      "description": "One call in full: the transcript, the screens shown, the summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session": {
+            "type": "string",
+            "description": "The session id from list_sessions."
+          }
+        },
+        "required": [
+          "session"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_insights",
+      "description": "Totals over a period: calls, minutes, the average and the median call, how many lasted a minute or more and how many ended in under 20 seconds, how they spread over lengths, calls per day (UTC), emails left, questions visitors asked, and (for one demo) how many reached each screen.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "demo": {
+            "type": "string",
+            "description": "The demo's id, or its exact name."
+          },
+          "days": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 365,
+            "description": "Default 30."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_findings",
+      "description": "What visitors ran into, per demo. Each finished session is read once and what went wrong is kept as a finding: a question Cedric could not answer, something he got wrong, a visitor who got stuck or asked him to do something he did not do, confusion, or technical trouble. Each finding says how many sessions showed it, when it was last seen, and the words that show it. A finding marked handled that a later session runs into again has status came_back. Also returns, per demo, how many sessions were read in the last 30 days and how many ran into something.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "demo": {
+            "type": "string",
+            "description": "The demo's id, or its exact name."
+          },
+          "include_handled": {
+            "type": "boolean",
+            "description": "Also list the findings marked handled. Default false."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "update_finding",
+      "description": "Mark a finding handled once the demo is mended, or open again. A handled finding is watched: if a later session runs into it, it comes back. When two findings of a demo are the same thing, merge one into the other with merge_into: its sessions are counted under the other and it is gone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "finding": {
+            "type": "string",
+            "description": "The finding's id from list_findings."
+          },
+          "handled": {
+            "type": "boolean",
+            "description": "True once it is dealt with, false to open it again."
+          },
+          "merge_into": {
+            "type": "string",
+            "description": "The id of the finding this one repeats. This one's sessions go under it, and the answer is that finding."
+          }
+        },
+        "required": [
+          "finding"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
