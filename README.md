@@ -2,7 +2,7 @@
   <a href="https://supercedric.com"><img src="assets/supercedric-logo.png" width="96" height="96" alt="Cedric"></a>
 </p>
 
-<h1 align="center">Supercedric MCP server</h1>
+<h1 align="center">Supercedric MCP</h1>
 
 <p align="center">
   Cedric demos your product live, by voice. This is how your AI assistant reads what happened.<br>

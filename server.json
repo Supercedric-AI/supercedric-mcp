@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Supercedric-AI/supercedric",
-  "title": "Supercedric",
+  "title": "Supercedric MCP",
   "description": "Cedric demos your product live by voice. Read sessions and usage, and ask for changes.",
   "version": "0.1.0",
   "websiteUrl": "https://supercedric.com",
