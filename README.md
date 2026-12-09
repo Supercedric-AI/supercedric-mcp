@@ -147,6 +147,12 @@ curl "https://supercedric.com/api/v1/sessions?since=2026-12-01T00:00:00Z" \
 
 Requests, fields and limits: **[docs/api.md](docs/api.md)**.
 
+## Try it on Glama
+
+[![Supercedric MCP connector](https://glama.ai/mcp/connectors/io.github.Supercedric-AI/supercedric/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.Supercedric-AI/supercedric)
+
+The server is listed as a [Glama connector](https://glama.ai/mcp/connectors/io.github.Supercedric-AI/supercedric). There you can browse its tools, see its quality score, and try it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before adding it to your assistant.
+
 ## In this repo
 
 ```
