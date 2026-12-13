@@ -8,7 +8,7 @@ In the examples, `organisation` and `demo` are left out: an assistant only needs
 
 ## Which screen do visitors leave on?
 
-You ask your assistant where people drop off. It reads how the demo was used over the last two weeks: sessions, minutes, the median session, and how many sessions reached each screen.
+You ask your assistant where people drop off. It reads how the demo was used over the last two weeks: sessions, minutes, the median session, and how many sessions reached each screen, and which pages it was used on.
 
 ```json
 { "name": "get_demo_usage", "arguments": { "days": 14 } }
@@ -20,10 +20,10 @@ Needs: sign-in.
 
 ## Read me yesterday's sessions
 
-The assistant lists the sessions, newest first, each with a one-line summary, then opens the ones worth reading.
+The assistant lists the day's sessions, newest first, each with a one-line summary, then opens the ones worth reading.
 
 ```json
-{ "name": "list_sessions", "arguments": { "limit": 20 } }
+{ "name": "list_sessions", "arguments": { "since": "2026-12-09T00:00:00Z", "before": "2026-12-10T00:00:00Z" } }
 { "name": "get_session", "arguments": { "session": "ses_..." } }
 ```
 
@@ -39,6 +39,19 @@ No special tool: the assistant reads the sessions of the last month and collects
 { "name": "list_sessions", "arguments": { "limit": 100 } }
 { "name": "get_session", "arguments": { "session": "ses_..." } }
 ```
+
+Needs: sign-in.
+
+## Which place brings people?
+
+You share one demo in a newsletter, an ad and your help centre. The assistant makes a short link for each, and later says what each one brought: clicks, sessions, minutes and stars.
+
+```json
+{ "name": "create_link", "arguments": { "name": "Weekly email" } }
+{ "name": "list_links", "arguments": {} }
+```
+
+To know which person a session was, write them on the link you send (`?uid=`, `?email=`): see [know who used your demo](https://supercedric.com/docs/tracking). `list_sessions` then takes `visitor` for one person, and `source` for one link or campaign.
 
 Needs: sign-in.
 
@@ -106,7 +119,7 @@ Needs: API key.
 
 ## New leads into your CRM
 
-Set the demo to ask for a work email before the call (`ask_email`), then read the sessions since your last run on a schedule. Each session carries the email, how long the visitor stayed, how many screens they reached and a summary of what they wanted.
+Set the demo to ask for a work email before the call (`ask_email`), then read the sessions since your last run on a schedule. Each session carries the email (`visitor_email`, typed by the visitor or given by the link you sent), how long the visitor stayed, how many screens they reached and a summary of what they wanted.
 
 ```json
 { "name": "update_demo", "arguments": { "demo": "Lumen tour", "ask_email": true } }
@@ -135,7 +148,7 @@ Needs: API key.
 
 ## A Monday report
 
-Totals for the week: calls, minutes, the median call, emails left, the questions visitors asked, and for one demo how many reached each screen.
+Totals for the week: calls, minutes, the median call, emails left, the stars visitors gave, the questions visitors asked, and for one demo how many reached each screen.
 
 ```json
 { "name": "get_insights", "arguments": { "demo": "Lumen tour", "days": 7 } }

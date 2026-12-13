@@ -50,7 +50,7 @@ A tool's answer is JSON, as text, in `result.content[0].text`. A tool that canno
 
 With the official MCP SDKs, see [examples/node/mcp-client.mjs](../examples/node/mcp-client.mjs) and [examples/python/mcp_client.py](../examples/python/mcp_client.py).
 
-Tools that only read carry `readOnlyHint` in `tools/list`. On the dashboard address, the three tools that send an email (`request_change`, `request_demo`, `add_person`) carry `openWorldHint`.
+Every tool has a `title` in `tools/list`, and labels: `readOnlyHint` when it only reads, `destructiveHint` when it can replace what was there. A parameter the tool does not have is refused by name, never dropped. On the dashboard address, the three tools that send an email (`request_change`, `request_demo`, `add_person`) carry `openWorldHint`.
 
 ## The HTTP API
 
@@ -123,9 +123,11 @@ All optional on a change. On a change, `screens` and `links` replace the whole l
 | `max_sessions_per_day` | Calls a day on this demo, up to 500. Default 50. |
 | `ask_email` | Ask the visitor for a work email before the call starts. |
 | `headline`, `presenter` | The start card's line, and another name for the presenter if you want one (the voice stays the same). |
-| `layout`, `theme` | The demo page's look: `compact` or `glass`; `dark` for a dark page. |
+| `theme` | `dark` for a dark page. |
+| `layout` | Kept for older settings; it changes nothing. |
 | `cta_label`, `cta_url` | The button shown when the call ends, such as "Book a call", and where it goes. |
-| `slug` | A readable link, `/d/your-product`. The private token link keeps working. |
+| `qualify` | Qualifying questions: what Cedric learns during the demo before a call with your team is offered. `{"questions", "ready_when", "ready_link", "other_link"}`: 1 to 5 questions, the rule for ready in plain words ("Monthly revenue of $50,000 or more"), the label of the link ready buyers are shown, and of the link everyone else is pointed to. Both are labels of the demo's `links`. `null` switches it off. The Cedric team sets these with you. |
+| `slug` | A readable link, `/d/your-product`. Left out on a new demo, it is made from the demo's name; an empty one leaves only the private token link, which always works. |
 
 `tools/list` on `/mcp` returns the complete schema of every field, including a screen's parts.
 
@@ -135,9 +137,9 @@ Every call is a session: when it started, how long it ran, what was said, and a 
 
 | Request | MCP tool | What it does |
 | --- | --- | --- |
-| `GET /api/v1/sessions` | `list_sessions` | Newest first. `?demo=` for one demo, `?limit=` for how many (200 at most), `?since=` and `?before=` for a period (such as `2026-12-01T00:00:00Z`). Each has its `id`, `demo_id`, `demo_name`, `status`, `started_at`, `duration_secs`, `visitor_email` when one was asked for, `screens_reached`, `summary`, `rating`, `device` and `country`. |
+| `GET /api/v1/sessions` | `list_sessions` | Newest first. `?demo=` for one demo, `?limit=` for how many (200 at most), `?since=` and `?before=` for a period (such as `2026-12-01T00:00:00Z`), `?visitor=` for one visitor (the `uid` or email their link gave), `?source=` for one `utm_source`. Each has its `id`, `demo_id`, `demo_name`, `status`, `started_at`, `duration_secs`, `visitor_email` when one was asked for or given, `screens_reached`, `summary`, `rating`, `device` and `country`, and what its link said: `visitor`, `source` and `page` ([know who used it](https://supercedric.com/docs/tracking)). On a demo with qualifying questions, also `ready` and `answers`. When the visitor booked a call in the calendar, `booked_at`. |
 | `GET /api/v1/sessions/:session` | `get_session` | One session in full, with the conversation word for word. |
-| `GET /api/v1/insights` | `get_insights` | Totals over a period: sessions started and completed, minutes, average length, emails left. `?demo=` and `?days=`. |
+| `GET /api/v1/insights` | `get_insights` | Totals over a period: sessions started and completed, minutes, average and median length, emails left on the start card, stars, and on a demo with qualifying questions how many sessions were asked them (`qualifying`) and how many were offered a call (`ready`). `?demo=` and `?days=`. |
 
 New leads into your CRM: ask the demo for an email (`ask_email`), then read the sessions since your last run on a schedule, and send each email and summary on. See [examples/node/sessions.mjs](../examples/node/sessions.mjs).
 
@@ -171,6 +173,7 @@ Each finished session is read for what the visitor ran into: a question Cedric c
 ## Not here
 
 - **Putting a demo on your website** needs no key: one script tag, with the demo's link. See [embed a demo on your site](https://supercedric.com/docs/embed).
+- **Saying who each visitor is** needs no key either: write it on the demo's link or on the embed. See [know who used your demo](https://supercedric.com/docs/tracking).
 - **Nothing is sent to your system as it happens.** Read sessions on a schedule instead. If you need it pushed, [tell us](https://supercedric.com/contact) what and where.
 
 Questions or a missing endpoint? [supercedric.com/contact](https://supercedric.com/contact).

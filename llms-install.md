@@ -50,7 +50,7 @@ Ask the user for the key and never commit it to a repository. No key yet: they a
 
 - `401` with "Connect your assistant to your Cedric dashboard first.": the sign-in has not happened or has run out. Start the sign-in again from the client.
 - `401` with "A valid API key is required": that is the key address, `/mcp`. Send the key, or use `/mcp/dashboard`.
-- "You are in no organisation yet": the user is signed in and no demo is shared with their address. Offer `request_demo`, which asks the Cedric team for a demo of their product.
+- `whoami` lists no organisation, and answers carry a `sample` field: the user is signed in and no demo is shared with their address, so the tools show an invented company. Say that it is a sample, and offer `request_demo`, which asks the Cedric team for a demo of their product.
 - `request_change`, `request_demo` and `add_person` send an email: confirm with the user first.
 
-Setup for other clients (Claude, Cursor, VS Code, Windsurf, Codex, Gemini CLI): [docs/clients.md](docs/clients.md). All tools: [docs/tools.md](docs/tools.md).
+Setup for other clients (Claude, ChatGPT, Cursor, VS Code, Devin, Codex, Gemini CLI, Antigravity): [docs/clients.md](docs/clients.md). All tools: [docs/tools.md](docs/tools.md).

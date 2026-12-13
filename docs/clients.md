@@ -6,7 +6,7 @@ Cedric is a remote MCP server. For you and your colleagues, it is one address:
 https://supercedric.com/mcp/dashboard
 ```
 
-Give your client that address and sign in once in your browser, as you do on the [dashboard](https://supercedric.com/dashboard): with Google, or with a code sent to your email. From then on the client acts as you, with what you can see and do on the dashboard and nothing more. Anyone can sign in. If Cedric does not present your product yet, the `request_demo` tool asks the Cedric team for a demo of it.
+Give your client that address and sign in once in your browser, as you do on the [dashboard](https://supercedric.com/dashboard): with Google, or with a code sent to your email. From then on the client acts as you, with what you can see and do on the dashboard and nothing more. Anyone can sign in. If Cedric does not present your product yet, the tools that read show you a sample organisation, an invented company, and the `request_demo` tool asks the Cedric team for a demo of yours.
 
 Two ways in:
 
@@ -25,7 +25,7 @@ Then run `/mcp`, pick `supercedric` and choose **Authenticate**. Your browser op
 
 ## Cursor
 
-Add it under **Settings → MCP**, or in `~/.cursor/mcp.json`:
+Add it in `~/.cursor/mcp.json` (every project) or `.cursor/mcp.json` (this one):
 
 ```json
 {
@@ -37,36 +37,33 @@ Add it under **Settings → MCP**, or in `~/.cursor/mcp.json`:
 }
 ```
 
-Click **Needs login** next to `supercedric` to sign in.
+Turn it on under **Customize** in the sidebar, and sign in when asked.
 
 ## VS Code
 
-```bash
-code --add-mcp '{"name":"supercedric","type":"http","url":"https://supercedric.com/mcp/dashboard"}'
-```
-
-Or in `.vscode/mcp.json`:
+Run **MCP: Add Server** from the Command Palette, choose **HTTP (HTTP or Server-Sent Events)**, paste the address, name it `supercedric` and pick **Global**. Or write it in `~/.copilot/mcp-config.json`:
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "supercedric": {
       "type": "http",
-      "url": "https://supercedric.com/mcp/dashboard"
+      "url": "https://supercedric.com/mcp/dashboard",
+      "tools": ["*"]
     }
   }
 }
 ```
 
-Start the server in the MCP view; VS Code asks you to sign in. MCP servers run in Copilot agent mode.
+VS Code asks you to sign in when the server starts. An older `.vscode/mcp.json` (with `servers` in place of `mcpServers`) still works for editor-managed servers, which VS Code says it will remove in February 2027.
 
 ## Claude
 
-**Settings → Connectors → Add custom connector**, paste the address, click **Connect** and sign in. Custom connectors need a paid Claude plan; once added, the connector works in every chat.
+**Customize → Connectors → + Add → Add custom connector**, paste the address, click **Continue**, then **Add**, then **Connect** and sign in. It works on every plan; a Free account can have one custom connector. On a Team or Enterprise plan, an owner adds it first, under **Organization settings → Connectors**, and each member then clicks **Connect**.
 
 ## ChatGPT
 
-**Settings → Connectors → Create** (with developer mode on), paste the address, choose **OAuth**, click **Create** and sign in. Custom connectors need a paid plan, and availability varies by account.
+On the web, open [chatgpt.com/plugins](https://chatgpt.com/plugins), click **+**, then **Add custom MCP server**. Name it, paste the address as the Server URL, keep **OAuth**, confirm, and click **Create as a plugin**. Custom MCP servers are for Business, Enterprise and Edu workspaces, where an admin or owner adds them.
 
 ## Codex CLI
 
@@ -93,9 +90,15 @@ gemini mcp add --transport http supercedric https://supercedric.com/mcp/dashboar
 
 Then run `/mcp auth supercedric` to sign in.
 
-## Windsurf
+Google replaced Gemini CLI with Antigravity CLI for unpaid and Google One accounts in June 2026. If that is you, use the next section.
 
-**Settings → Cascade → MCP servers**, or in `mcp_config.json`:
+## Antigravity
+
+```bash
+agy mcp add --type http supercedric https://supercedric.com/mcp/dashboard
+```
+
+Or in `~/.gemini/config/mcp_config.json`:
 
 ```json
 {
@@ -107,7 +110,22 @@ Then run `/mcp auth supercedric` to sign in.
 }
 ```
 
-Refresh, and Windsurf opens the sign-in.
+## Devin (formerly Windsurf)
+
+Windsurf's documentation is now Devin Desktop's. Open **Customize** from the Agents window and click **MCPs**, or write it in `~/.config/devin/mcp_config.json` (on Windows, `%APPDATA%\devin\mcp_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "supercedric": {
+      "url": "https://supercedric.com/mcp/dashboard",
+      "transport": "http"
+    }
+  }
+}
+```
+
+Click **Authenticate** to sign in, or run `devin mcp login supercedric`.
 
 ## Any other client
 
@@ -148,10 +166,10 @@ The two addresses can sit side by side under two names, as above. A key never op
 
 ## What a connected assistant can reach
 
-- **With a sign-in:** the organisations you are in, read on every call. Someone taken out of an organisation loses it in their assistant at the same moment. The assistant reads demos, usage, sessions and people; it can send a request to the Cedric team and add a colleague; it cannot change a demo.
+- **With a sign-in:** the organisations you are in, read on every call. Someone taken out of an organisation loses it in their assistant at the same moment. The assistant reads demos, usage, sessions, links and people; it can make a named link for a demo, send a request to the Cedric team and add a colleague; it cannot change a demo. In no organisation yet, it reads the sample organisation, where nothing can be changed or sent.
 - **With a key:** your account's demos and sessions, to read and to change.
 
-**Plugin** in your dashboard lists every assistant you connected, with a button to disconnect each.
+**Plugins** in your dashboard lists every assistant you connected, with a button to disconnect each.
 
 ## How the sign-in works
 
@@ -178,11 +196,13 @@ The server itself is plain: one `POST` in, one JSON answer out, with no session 
 ## Troubleshooting
 
 - **`401` with "Connect your assistant to your Cedric dashboard first."** The client has no token yet, or the connection was disconnected or ran out. Sign in again from the client.
-- **"You are in no organisation yet."** You are signed in, and no demo is shared with your address yet. Ask a colleague who has access to add you (`add_person`), or ask for a demo of your product with `request_demo`.
+- **The answers are about a company you don't know, and carry a `sample` field.** You are signed in, and no demo is shared with your address yet, so you are shown the sample organisation. Ask a colleague who has access to add you (`add_person`), or ask for a demo of your product with `request_demo`.
+- **"The sample organisation is only to read."** `request_change`, `add_person` and `create_link` need an organisation of your own. `request_demo` works without one.
+- **"... has no parameter ..."** The tool does not take that parameter; the answer lists the ones it takes.
 - **The assistant asks before `request_change`, `request_demo` or `add_person`.** By design: each sends an email, and the tools are labelled so.
-- **"You can open several organisations: say which one."** Name the organisation by its slug or exact name; the answer lists the slugs. A demo is named by its id or exact name.
+- **"You can open several organisations: say which one (...)."** Name the organisation by its slug or exact name; the answer lists the slugs. A demo is named by its id or exact name.
 - **A tool you saw on the dashboard address is missing on the key address, or the other way round.** They are two servers with their own tools: see [tools.md](tools.md).
 - **`401` with "A valid API key is required".** That is the key address, `/mcp`. Send `Authorization: Bearer <key>`, or use `/mcp/dashboard` to sign in instead.
 - **The connection stopped working after a while.** Access tokens last an hour and a compliant client refreshes on its own. A connection not used for 30 days ends: sign in again from the client.
-- **You want to cut an assistant off.** **Plugin** in your dashboard, then **Disconnect** next to it.
+- **You want to cut an assistant off.** **Plugins** in your dashboard, then **Disconnect** next to it.
 - **Registration or sign-in fails.** Check the address is exactly `https://supercedric.com/mcp/dashboard`, with https, then check your client's own MCP docs.

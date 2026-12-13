@@ -16,7 +16,7 @@
 
 [Cedric](https://supercedric.com) is an AI agent that demos, onboards and trains on any software. He learns a real product, uses it live on screen and explains each step by voice: a visitor opens a link, talks with him, and he [walks them through the product](https://supercedric.com/how-it-works) and answers their questions. You can [try one now](https://supercedric.com/demo).
 
-This repo is how you reach Cedric from an AI assistant or from code. He is a remote MCP server, so Claude Code, Cursor, VS Code, Claude, ChatGPT, Codex CLI, Gemini CLI, Windsurf or your own agent can ask how your demos are used, read each session word for word, see where visitors went, and send a request to the Cedric team. With an API key, an agent can also keep what Cedric knows current and change a demo.
+This repo is how you reach Cedric from an AI assistant or from code. He is a remote MCP server, so Claude Code, Cursor, VS Code, Claude, ChatGPT, Codex CLI, Gemini CLI, Devin or your own agent can ask how your demos are used, read each session word for word, see where visitors went, make a link for each place you share a demo, and send a request to the Cedric team. With an API key, an agent can also keep what Cedric knows current and change a demo.
 
 | | |
 | --- | --- |
@@ -45,38 +45,35 @@ Cursor (`~/.cursor/mcp.json`):
 }
 ```
 
-VS Code:
-
-```bash
-code --add-mcp '{"name":"supercedric","type":"http","url":"https://supercedric.com/mcp/dashboard"}'
-```
+VS Code: run **MCP: Add Server** from the Command Palette, choose **HTTP**, and paste `https://supercedric.com/mcp/dashboard`.
 
 Kiro, in one click:
 
 [![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=supercedric&config=%7B%22url%22%3A%22https%3A%2F%2Fsupercedric.com%2Fmcp%2Fdashboard%22%2C%22disabled%22%3Afalse%2C%22autoApprove%22%3A%5B%5D%7D)
 
-Claude, ChatGPT, Codex CLI, Gemini CLI, Windsurf and API keys: see **[docs/clients.md](docs/clients.md)**.
+Claude, ChatGPT, Codex CLI, Gemini CLI, Antigravity, Devin (formerly Windsurf) and API keys: see **[docs/clients.md](docs/clients.md)**.
 
-Once connected, call `whoami`. It says who is signed in and which organisations they can open. No demo of your product yet? `request_demo` asks the Cedric team for one.
+Once connected, call `whoami`. It says who is signed in and which organisations they can open. No demo of your product yet? The tools that read show you a sample organisation, an invented company, so you can see what they answer, and `request_demo` asks the Cedric team for a demo of your own.
 
 ## The two addresses
 
 | Address | Who it is for | Sign-in | What it can do |
 | --- | --- | --- | --- |
-| `https://supercedric.com/mcp/dashboard` | Everyone in your organisation | Your dashboard account, in a browser window. No key. | What you see on the dashboard: demos, usage, sessions, people, and requests to the Cedric team. It cannot change a demo. |
+| `https://supercedric.com/mcp/dashboard` | Everyone in your organisation | Your dashboard account, in a browser window. No key. | What you see on the dashboard: demos, usage, sessions, links, people, and requests to the Cedric team. It cannot change a demo. |
 | `https://supercedric.com/mcp` | Developers and automations | The account's API key, in a header | The operations of the [API](docs/api.md) as tools: read sessions, insights and findings, and change your demos. |
 
 Most people want the first one. A key never opens `/mcp/dashboard`, and a dashboard sign-in never opens `/mcp`.
 
 ## What your assistant can do with Cedric
 
-On your dashboard (`/mcp/dashboard`), all nine [tools](docs/tools.md#your-dashboard):
+On your dashboard (`/mcp/dashboard`), all eleven [tools](docs/tools.md#your-dashboard):
 
 | Area | Tools |
 | --- | --- |
 | Who is signed in | `whoami` |
 | Demos and how they are used | `list_demos`, `get_demo_usage` |
 | Sessions, word for word | `list_sessions`, `get_session` |
+| A link for each place you share a demo | `list_links`, `create_link` |
 | Requests to the Cedric team | `request_change`, `request_demo` |
 | People | `list_people`, `add_person` |
 
@@ -90,12 +87,13 @@ With your API key (`/mcp`), thirteen [tools](docs/tools.md#your-api-key):
 | Sessions and insights | `list_sessions`, `get_session`, `get_insights` |
 | What visitors ran into | `list_findings`, `update_finding` |
 
-Every tool that only reads says so in `tools/list` (`readOnlyHint`), so your client can tell a read from a write before calling. `request_change`, `request_demo` and `add_person` send an email, and are labelled as reaching outside, so most assistants ask before using them.
+Every tool has a title, and says in `tools/list` whether it only reads, adds, or can replace what was there (`readOnlyHint`, `destructiveHint`), so your client can tell before calling. `request_change`, `request_demo` and `add_person` send an email, and are labelled as reaching outside, so most assistants ask before using them.
 
 ## What people do with it
 
 - **"Which screen do visitors leave on?"** `get_demo_usage` gives how many sessions reached each screen of the demo, so the assistant can point at the step where people stop.
 - **"Read me yesterday's sessions."** `list_sessions` gives each one's summary; `get_session` gives the conversation word for word, so the assistant quotes visitors instead of guessing.
+- **"Make me a link for the weekly email."** `create_link` gives a short link to the demo under that name; `list_links` says how many people each one brought.
 - **"Tell Cedric's team our Enterprise plan changed."** `request_change` sends it in your words. The team answers by email.
 - **"Get us a demo of our other product."** `request_demo` takes its website and what Cedric should show.
 - **Keep Cedric's answers current.** When the pricing page changes, a script calls `add_knowledge` with your API key and Cedric answers from the new page.
@@ -178,6 +176,7 @@ llms-install.md              install steps written for an AI agent
   - [API reference](https://supercedric.com/docs/api)
   - [AI assistants (MCP)](https://supercedric.com/docs/mcp)
   - [Embed a demo on your site](https://supercedric.com/docs/embed)
+  - [Know who used your demo](https://supercedric.com/docs/tracking)
   - [Live sandbox demos](https://supercedric.com/docs/sandbox)
 - Dashboard: [supercedric.com/dashboard](https://supercedric.com/dashboard)
 - Blog: [supercedric.com/blog](https://supercedric.com/blog)

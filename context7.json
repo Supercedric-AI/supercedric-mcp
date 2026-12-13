@@ -1,6 +1,6 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
-  "projectTitle": "Supercedric",
+  "projectTitle": "Supercedric MCP",
   "description": "Cedric, the AI agent that demos a product live by voice, as a remote MCP server and HTTP API: connect any MCP client, read how demos are used and what visitors said, ask for changes, and manage demos with an API key.",
   "folders": ["docs", "examples"],
   "excludeFolders": ["scripts", "assets"],
@@ -10,6 +10,7 @@
     "The two addresses have different tools. A key never opens /mcp/dashboard, and a dashboard sign-in never opens /mcp or /api/v1.",
     "Call whoami first after connecting.",
     "On /mcp/dashboard, organisation and demo can be left out when the person has only one; otherwise name the organisation by slug or exact name and the demo by id or exact name.",
+    "An answer with a sample field is about an invented company, shown to someone in no organisation yet: never report it as the person's own figures.",
     "request_change, request_demo and add_person send an email: confirm with the person before calling them.",
     "The dashboard address cannot change a demo. To change one, use request_change, or update_demo and add_knowledge on /mcp with an API key.",
     "A tool answers with JSON as text in result.content[0].text; a refusal is one readable sentence with isError true."
